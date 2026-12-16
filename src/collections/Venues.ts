@@ -3,11 +3,7 @@ import type { CollectionConfig } from 'payload'
 export const Venues: CollectionConfig = {
   slug: 'venues',
   access: {
-    read: () => ({
-      _status: {
-        equals: 'published',
-      },
-    }),
+    read: () => true,
   },
   versions: {
     drafts: true,
