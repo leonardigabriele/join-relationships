@@ -3,7 +3,11 @@ import type { CollectionConfig } from 'payload'
 export const Performance: CollectionConfig = {
   slug: 'performances',
   access: {
-    read: () => true,
+    read: () => ({
+      _status: {
+        equals: 'published',
+      },
+    }),
   },
   versions: {
     drafts: true,
