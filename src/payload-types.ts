@@ -71,8 +71,8 @@ export interface Config {
     media: Media;
     performances: Performance;
     events: Event;
-    'event-types': EventType;
     venues: Venue;
+    genres: Genre;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,11 +82,11 @@ export interface Config {
     events: {
       performances: 'performances';
     };
-    'event-types': {
-      events: 'events';
-    };
     venues: {
       performances: 'performances';
+    };
+    genres: {
+      events: 'events';
     };
   };
   collectionsSelect: {
@@ -94,8 +94,8 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     performances: PerformancesSelect<false> | PerformancesSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
-    'event-types': EventTypesSelect<false> | EventTypesSelect<true>;
     venues: VenuesSelect<false> | VenuesSelect<true>;
+    genres: GenresSelect<false> | GenresSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -191,6 +191,7 @@ export interface Performance {
   venue: number | Venue;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -199,7 +200,7 @@ export interface Performance {
 export interface Event {
   id: number;
   title: string;
-  eventTypes?: (number | EventType)[] | null;
+  genres?: (number | Genre)[] | null;
   performances?: {
     docs?: (number | Performance)[];
     hasNextPage?: boolean;
@@ -207,12 +208,13 @@ export interface Event {
   };
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "event-types".
+ * via the `definition` "genres".
  */
-export interface EventType {
+export interface Genre {
   id: number;
   name: string;
   events?: {
@@ -222,6 +224,7 @@ export interface EventType {
   };
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -237,6 +240,7 @@ export interface Venue {
   };
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -279,12 +283,12 @@ export interface PayloadLockedDocument {
         value: number | Event;
       } | null)
     | ({
-        relationTo: 'event-types';
-        value: number | EventType;
-      } | null)
-    | ({
         relationTo: 'venues';
         value: number | Venue;
+      } | null)
+    | ({
+        relationTo: 'genres';
+        value: number | Genre;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -379,6 +383,7 @@ export interface PerformancesSelect<T extends boolean = true> {
   venue?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -386,20 +391,11 @@ export interface PerformancesSelect<T extends boolean = true> {
  */
 export interface EventsSelect<T extends boolean = true> {
   title?: T;
-  eventTypes?: T;
+  genres?: T;
   performances?: T;
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "event-types_select".
- */
-export interface EventTypesSelect<T extends boolean = true> {
-  name?: T;
-  events?: T;
-  updatedAt?: T;
-  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -410,6 +406,18 @@ export interface VenuesSelect<T extends boolean = true> {
   performances?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "genres_select".
+ */
+export interface GenresSelect<T extends boolean = true> {
+  name?: T;
+  events?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

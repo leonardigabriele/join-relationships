@@ -8,9 +8,9 @@ import sharp from 'sharp'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Performance } from './collections/Performance'
-import { Event } from './collections/Event'
-import { EventType } from './collections/EventType'
-import { Venue } from './collections/Venue'
+import { Events } from './collections/Events'
+import { Venues } from './collections/Venues'
+import { Genres } from './collections/Genres'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -22,7 +22,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Performance, Event, EventType, Venue],
+  collections: [Users, Media, Performance, Events, Venues, Genres],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

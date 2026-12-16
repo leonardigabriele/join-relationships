@@ -1,9 +1,12 @@
 import type { CollectionConfig } from 'payload'
 
-export const Event: CollectionConfig = {
+export const Events: CollectionConfig = {
   slug: 'events',
   access: {
     read: () => true,
+  },
+  versions: {
+    drafts: true,
   },
   fields: [
     {
@@ -12,16 +15,16 @@ export const Event: CollectionConfig = {
       required: true,
     },
     {
-      name: 'eventTypes',
+      name: 'genres',
       type: 'relationship',
-      relationTo: 'event-types',
+      relationTo: 'genres',
       hasMany: true,
     },
     {
       name: 'performances',
       type: 'join',
-      collection: "performances",
-      on: "event"
+      collection: 'performances',
+      on: 'event',
     },
   ],
 }
